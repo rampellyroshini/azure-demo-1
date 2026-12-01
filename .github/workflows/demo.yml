@@ -1,0 +1,25 @@
+name: Github Actions Demo
+
+on:
+  push:
+    branches: 
+    - main
+
+jobs:
+  demo:
+    runs-on: ubuntu-22.04
+    
+    steps:
+    - name : checkout code
+      uses :  actions/checkout@v4
+
+    - name : Display message
+      run : echo "Hello from github actions"
+
+    - name : Display date
+      run : date
+
+
+    
+
+      
