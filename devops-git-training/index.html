@@ -1,35 +1,121 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <title>HTML Login Form</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Training - Login & Booking</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html, body {
+            width: 100%;
+            min-height: 100dvh;
+            background-color: beige;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .main {
+            background-color: #ffffff;
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h1 {
+            color: #2c3e50;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+        h3 {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+            font-size: 14px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            background-color: #28a745;
+            margin-top: 5px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+    </style>
 </head>
- 
-<body style="background-color:beige;">
-    <div class="main">
-        <div style="text-align: center;">
-       <h1><i><u>WELCOME TO DEVOPS TRAINING</u></i></h1> 
-        <h3><u>Enter your login  booking credentials</u></h3>
+<body>
 
-        <form action="">
-            <label for="first">Username:</label>
-            <input type="text" id="first" name="first" placeholder="Enter your Username" required>
-            <br><br>
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password" placeholder="Enter your Password" required>
-            <br><br>
-            <div class="wrap">
-                <button type="submit">
-                    Submit
-                </button>
+    <div class="main">
+        <h1><i><u>WELCOME TO DEVOPS TRAINING</u></i></h1>
+        <h3><u>Enter your login booking credentials</u></h3>
+
+        <form action="#" method="POST">
+            
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Enter your Email" required>
             </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Enter your Password" required>
+            </div>
+
+            <!-- Dropdown -->
+            <div class="form-group">
+                <label for="course">Select DevOps Track:</label>
+                <select id="course" name="course" required>
+                    <option value="" disabled selected>-- Choose a Module --</option>
+                    <option value="aws">AWS & Cloud Infrastructure</option>
+                    <option value="docker-k8s">Docker & Kubernetes</option>
+                    <option value="cicd">CI/CD (Jenkins & GitHub Actions)</option>
+                    <option value="terraform">Terraform & Ansible</option>
+                </select>
+            </div>
+
+            <!-- Start Date -->
+            <div class="form-group">
+                <label for="date">Start Date:</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+
+            <button type="submit">Submit</button>
+
         </form>
-        
-        <p>Not registered?
-            <a href="#" style="text-decoration: none;">Create an account</a>
-        </p>
-        </div>
     </div>
+
 </body>
 </html>
