@@ -1,31 +1,20 @@
-# Starter pipeline
-# Start with a minimal pipeline that you can customize to build and deploy your code.
-# Add steps that build, run tests, deploy, and more:
-# https://aka.ms/yaml
+# Azure Pipeline to archive and deploy static HTML from devops-git-training/
 
 trigger:
   - main
 
 pool:
-  vmImage: 'ubuntu-latest' # Use 'windows-latest' if your app requires Windows to build
-
-variables:
-  buildConfiguration: 'Release'
+  vmImage: 'ubuntu-latest'
 
 steps:
-  - task: DotNetCoreCLI@2
-    displayName: 'Restore'
+  - task: ArchiveFiles@2
+    displayName: 'Archive website files'
     inputs:
-      command: 'restore'
-      projects: '**/*.csproj'
-
-  - task: DotNetCoreCLI@2
-    displayName: 'Publish'
-    inputs:
-      command: 'publish'
-      publishWebProjects: true
-      arguments: '--configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)'
-      zipAfterPublish: true
+      rootFolderOrFile: '$(System.DefaultWorkingDirectory)/devops-git-training'
+      includeRootFolder: false
+      archiveType: 'zip'
+      archiveFile: '$(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip'
+      replaceExistingArchive: true
 
   - task: AzureWebApp@1
     displayName: 'Deploy to Azure App Service'
@@ -33,4 +22,4 @@ steps:
       azureSubscription: 'emp-conn'
       appType: 'webAppLinux' # Change to 'webApp' if appservice-demo OS is Windows
       appName: 'appservice-demo'
-      package: '$(Build.ArtifactStagingDirectory)/**/*.zip'
+      package: '$(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip'
