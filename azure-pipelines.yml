@@ -7,25 +7,30 @@ trigger:
   - main
 
 pool:
-  vmImage: 'ubuntu-latest'
+  vmImage: 'ubuntu-latest' # Use 'windows-latest' if your app requires Windows to build
+
+variables:
+  buildConfiguration: 'Release'
 
 steps:
-  # Optional: add your build step here if your app needs compiling
-  # (e.g., npm install && npm run build, dotnet publish, etc.)
-
-  - task: ArchiveFiles@2
-    displayName: 'Archive app files'
+  - task: DotNetCoreCLI@2
+    displayName: 'Restore'
     inputs:
-      rootFolderOrFile: '$(System.DefaultWorkingDirectory)'
-      includeRootFolder: false
-      archiveType: 'zip'
-      archiveFile: '$(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip'
-      replaceExistingArchive: true
+      command: 'restore'
+      projects: '**/*.csproj'
+
+  - task: DotNetCoreCLI@2
+    displayName: 'Publish'
+    inputs:
+      command: 'publish'
+      publishWebProjects: true
+      arguments: '--configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)'
+      zipAfterPublish: true
 
   - task: AzureWebApp@1
     displayName: 'Deploy to Azure App Service'
     inputs:
       azureSubscription: 'emp-conn'
-      appType: 'webAppLinux' # Change to 'webApp' if your App Service is on Windows
+      appType: 'webAppLinux' # Change to 'webApp' if appservice-demo OS is Windows
       appName: 'appservice-demo'
-      package: '$(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip'
+      package: '$(Build.ArtifactStagingDirectory)/**/*.zip'
