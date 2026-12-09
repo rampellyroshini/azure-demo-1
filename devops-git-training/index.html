@@ -1,121 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevOps Training - Login & Booking</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        html, body {
-            width: 100%;
-            min-height: 100dvh;
-            background-color: beige;
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        .main {
-            background-color: #ffffff;
-            padding: 25px 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            width: 100%;
-            max-width: 400px;
-            text-align: center;
-        }
-        h1 {
-            color: #2c3e50;
-            font-size: 20px;
-            margin-bottom: 8px;
-        }
-        h3 {
-            color: #555;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-        .form-group {
-            text-align: left;
-            margin-bottom: 15px;
-        }
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 5px;
-            color: #333;
-            font-size: 14px;
-        }
-        input, select {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 14px;
-        }
-        button {
-            width: 100%;
-            padding: 10px;
-            border: none;
-            border-radius: 5px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            color: white;
-            background-color: #28a745;
-            margin-top: 5px;
-        }
-        button:hover {
-            background-color: #218838;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevOps Training - Login & Booking</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; min-height: 100dvh; background-color: beige;
+      font-family: Arial, sans-serif; display: flex;
+      justify-content: center; align-items: center; padding: 20px;
+    }
+    .main {
+      background-color: #ffffff; padding: 25px 30px; border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); width: 100%;
+      max-width: 400px; text-align: center;
+    }
+    h1 { color: #2c3e50; font-size: 20px; margin-bottom: 8px; }
+    h3 { color: #555; font-size: 14px; margin-bottom: 15px; }
+
+    /* Compact one-line message */
+    .success-message {
+      display: none;
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      padding: 8px 10px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .form-group { text-align: left; margin-bottom: 15px; }
+    label { display: block; font-weight: bold; margin-bottom: 5px; color: #333; font-size: 14px; }
+    input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
+    button {
+      width: 100%; padding: 10px; border: none; border-radius: 5px;
+      font-size: 15px; font-weight: bold; cursor: pointer;
+      color: white; background-color: #28a745; margin-top: 5px;
+    }
+    button:hover { background-color: #218838; }
+  </style>
 </head>
 <body>
+  <div class="main">
+    <h1><i><u>WELCOME TO DEVOPS TRAINING</u></i></h1>
+    <h3><u>Enter your login booking credentials</u></h3>
 
-    <div class="main">
-        <h1><i><u>WELCOME TO DEVOPS TRAINING</u></i></h1>
-        <h3><u>Enter your login booking credentials</u></h3>
+    <div id="statusMessage" class="success-message"></div>
 
-        <form action="#" method="POST">
-            
-            <!-- Email -->
-            <div class="form-group">
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" placeholder="Enter your Email" required>
-            </div>
+    <form id="bookingForm" action="#" method="POST">
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="Enter your Email" required>
+      </div>
 
-            <!-- Password -->
-            <div class="form-group">
-                <label for="password">Password:</label>
-                <input type="password" id="password" name="password" placeholder="Enter your Password" required>
-            </div>
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" placeholder="Enter your Password" required>
+      </div>
 
-            <!-- Dropdown -->
-            <div class="form-group">
-                <label for="course">Select DevOps Track:</label>
-                <select id="course" name="course" required>
-                    <option value="" disabled selected>-- Choose a Module --</option>
-                    <option value="aws">AWS & Cloud Infrastructure</option>
-                    <option value="docker-k8s">Docker & Kubernetes</option>
-                    <option value="cicd">CI/CD (Jenkins & GitHub Actions)</option>
-                    <option value="terraform">Terraform & Ansible</option>
-                </select>
-            </div>
+      <div class="form-group">
+        <label for="course">Select DevOps Track:</label>
+        <select id="course" name="course" required>
+          <option value="" disabled selected>-- Choose a Module --</option>
+          <option value="aws">AWS & Cloud Infrastructure</option>
+          <option value="docker-k8s">Docker & Kubernetes</option>
+          <option value="cicd">CI/CD (Jenkins & GitHub Actions)</option>
+          <option value="terraform">Terraform & Ansible</option>
+        </select>
+      </div>
 
-            <!-- Start Date -->
-            <div class="form-group">
-                <label for="date">Start Date:</label>
-                <input type="date" id="date" name="date" required>
-            </div>
+      <div class="form-group">
+        <label for="date">Start Date:</label>
+        <input type="date" id="date" name="date" required>
+      </div>
 
-            <button type="submit">Submit</button>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
 
-        </form>
-    </div>
+  <script>
+    const form = document.getElementById('bookingForm');
+    const statusMessage = document.getElementById('statusMessage');
 
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      // Short confirmation message
+      statusMessage.textContent = "✅ Booking submitted! Fill below for another.";
+      statusMessage.style.display = 'block';
+
+      // Clear fields immediately
+      form.reset();
+    });
+  </script>
 </body>
 </html>
